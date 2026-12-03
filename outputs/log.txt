@@ -1,0 +1,18 @@
+Log (2 December 2026)
+1. Read Si_anode_datasets_100.xlsx. Row 1 link is https://zenodo.org/records/10356037 (confirmed). Rows 2 and 3: Zenodo 17781750 and 15834627.
+2. Got the file list from https://zenodo.org/api/records/10356037. Downloaded 4 files to data/ (13099 to 14680 bytes each), licence cc-by-4.0. Backups not needed.
+3. Each file has one sheet, columns: cycle, discharge, charge, CE. 100 or 101 cycles. Picked cycle and discharge columns (discharge retention matches the paper). Zenodo has no description, so test conditions come from file names only.
+4. Cleaned data saved as outputs/clean_*.csv. No file was skipped.
+5. Fitted straight line and exponential decay on first 80 percent, checked on last 20 percent. Exponential won for all four files. Saved outputs/fitted_curves.json.
+6. Retention at cycle 100 matches the paper within 0.5 points for all four files.
+7. Made 7 figures in outputs/figures (220 dpi).
+8. Built the 11 slide deck with python-pptx. LibreOffice was not installed (winget missing, Chocolatey needs admin), so the PDF is made with Microsoft PowerPoint. Rendered every page and fixed: title wrapping on slides 1 and 4, label wrap on slide 2, text overflow in the input/output diagram and in the demo card, figure background colour.
+9. predict_capacity.py tested with Fig4a cycle 50 (721 predicted, 736 measured) and Fig5a cycle 150 (warning shown).
+Full run details: outputs/train_log.txt.
+
+Update (deck version 2)
+10. Added slide 5 "100 found, 1 chosen": funnel counted from my Excel (100 listed, 34 on Zenodo, 10 state CC BY, 5 also mention cycles, 1 chosen) and four reasons from the Zenodo record.
+11. Added slide 10 "Change one input, watch the output move." (fig_what_if.png, values from the fitted curves).
+12. Removed R squared from all slides. Slide 8 now gives the error in mAh/g and in percent.
+13. Added footnotes: test condition names come from file names (slide 4), and the Fig5a capacity basis is not stated (every slide showing Fig5a).
+14. Rebuilt the deck and PDF, checked all 13 pages and fixed the spacing on slides 4 and 9.

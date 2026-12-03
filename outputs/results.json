@@ -1,0 +1,87 @@
+{
+ "funnel": [
+  [
+   "Datasets in my list",
+   100
+  ],
+  [
+   "Hosted on Zenodo",
+   34
+  ],
+  [
+   "Licence CC BY stated",
+   10
+  ],
+  [
+   "Also mention cycles",
+   5
+  ],
+  [
+   "Chosen: Zenodo 10356037",
+   1
+  ]
+ ],
+ "what_if": {
+  "Fig4a": {
+   "50": 721.4480500830764,
+   "100": 504.32296033674703
+  },
+  "Fig4b": {
+   "50": 1388.1194905774105,
+   "100": 965.3292760798664
+  },
+  "Fig5a": {
+   "50": 128.00176995860454,
+   "100": 106.17803618583805
+  },
+  "Fig5b": {
+   "50": 1185.0034541212074,
+   "100": 670.4739073821111
+  }
+ },
+ "best_file": "Fig5a",
+ "example": {
+  "file": "Fig4a",
+  "cycle": 50,
+  "predicted": 721.4480500830764,
+  "measured": 735.72408
+ },
+ "files": {
+  "Fig4a": {
+   "cycles": 101,
+   "first": 2074.87296,
+   "last": 449.02913,
+   "ret100": 21.847125040368734,
+   "paper": 21.9,
+   "label": "Si composite, half cell",
+   "color": "#3B6EA8"
+  },
+  "Fig4b": {
+   "cycles": 101,
+   "first": 2977.29453,
+   "last": 880.9534,
+   "ret100": 29.77339833422527,
+   "paper": 29.3,
+   "label": "SE free Si, half cell",
+   "color": "#C8743C"
+  },
+  "Fig5a": {
+   "cycles": 101,
+   "first": 185.62435,
+   "last": 106.78938,
+   "ret100": 57.65323353320833,
+   "paper": 58.1,
+   "label": "SE free Si, full cell",
+   "color": "#4E9A6A"
+  },
+  "Fig5b": {
+   "cycles": 100,
+   "first": 2175.00308,
+   "last": 770.46768,
+   "ret100": 35.423751216021266,
+   "paper": 35.4,
+   "label": "SE free Si, full cell, capped",
+   "color": "#8A6BB0"
+  }
+ }
+}

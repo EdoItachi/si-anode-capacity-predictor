@@ -1,0 +1,84 @@
+STEP 1: Si/C record 17746470, licence CC BY 4.0, one file raw data.zip (489,560,116 bytes, not downloaded whole).
+Zip entries read with range requests (name, bytes):
+   raw data/ 0
+   raw data/TGA/ 0
+   raw data/TGA/PFA based composite measurement 3.txt 890876
+   raw data/TGA/PFA based composite measurement 1.txt 892668
+   raw data/TGA/PFA based composite measurement 2.txt 891380
+   raw data/TGA/PAN based composite measurement 3.txt 886568
+   raw data/TGA/PAN based composite measurement 1.txt 889872
+   raw data/TGA/PAN based composite measurement 2.txt 892504
+   raw data/TGA/Silicon dispersion measurement 3.txt 767361
+   raw data/TGA/Silicon dispersion measurement 1.txt 769552
+   raw data/TGA/Silicon dispersion measurement 2.txt 768581
+   raw data/Cycle stability tests/ 0
+   raw data/Cycle stability tests/PAN blank cell 5.xlsx 32443309
+   raw data/Cycle stability tests/PAN composite cell 1.xlsx 32102663
+   raw data/Cycle stability tests/PAN composite cell 2.xlsx 32158031
+   raw data/Cycle stability tests/PAN composite cell 3.xlsx 32084451
+   raw data/Cycle stability tests/PAN composite cell 4.xlsx 32146850
+   raw data/Cycle stability tests/PAN composite cell 5.xlsx 31954154
+   raw data/Cycle stability tests/PFA composite cell 1.xlsx 32019914
+   raw data/Cycle stability tests/PFA composite cell 2.xlsx 31946498
+   raw data/Cycle stability tests/PFA composite cell 3.xlsx 31933366
+   raw data/Cycle stability tests/PFA composite cell 4.xlsx 31860553
+   raw data/Cycle stability tests/PFA composite cell 5.xlsx 32062362
+   raw data/Cycle stability tests/PFA blank cell 1.xlsx 33743288
+   raw data/Cycle stability tests/PFA blank cell 2.xlsx 31429314
+   raw data/Cycle stability tests/PFA blank cell 3.xlsx 32053612
+   raw data/Cycle stability tests/PFA blank cell 4.xlsx 31639147
+   raw data/Cycle stability tests/PFA blank cell 5.xlsx 32225321
+   raw data/Cycle stability tests/PAN blank cell 1.xlsx 31286878
+   raw data/Cycle stability tests/PAN blank cell 2.xlsx 31620618
+   raw data/Cycle stability tests/PAN blank cell 3.xlsx 31099308
+   raw data/Cycle stability tests/PAN blank cell 4.xlsx 31241232
+   raw data/Raman/ 0
+   raw data/Raman/PFA based composite.txt 74931
+   raw data/Raman/PAN based composite.txt 63461
+   raw data/CHNS/ 0
+   raw data/CHNS/PFA based composite.XLS 48640
+   raw data/CHNS/PAN based composite.XLS 50688
+   raw data/SEM/ 0
+   raw data/SEM/B(1)_pt2.png 26367
+   raw data/SEM/B(1)_.png 220733
+   raw data/SEM/B(1)_pt1.png 38300
+   raw data/SEM/z2501856.tif 890699
+   raw data/SEM/z2501855.tif 890682
+   raw data/SEM/A(1)_pt4.png 27221
+   raw data/SEM/A(1)_.png 232335
+   raw data/SEM/A(1)_pt1.png 32353
+   raw data/SEM/A(1)_pt2.png 41426
+   raw data/SEM/A(1)_pt3.png 26608
+   raw data/SEM/z2507010.tif 890747
+   raw data/SEM/z2507011.tif 890747
+   raw data/Supplier data Si NPs/ 0
+   raw data/Supplier data Si NPs/supplier data silicon nanoparticles.xlsx 12295
+Extracted already: ['PAN composite cell 1.xlsx', 'PFA composite cell 1.xlsx']
+[PAN composite cell 1.xlsx] cycle sheet columns: ['Cycle Index', 'Chg. Cap.(Ah)', 'DChg. Cap.(Ah)', 'Chg.-DChg. Eff(%)', 'Chg. Energy(Wh)', 'DChg. Energy(Wh)', 'Chg. Time', 'DChg. Time']; rows: 203
+  first 5 rows: [['1', '0.01058', '0.01301', '122.96'], ['2', '0.00467', '0.00475', '101.65'], ['3', '0.00454', '0.00459', '101.19'], ['4', '0.00447', '0.00451', '101.01'], ['5', '0.00442', '0.00446', '100.87']]
+  removed (empty, zero or unreliable end of test): ['203', '198+']
+[PFA composite cell 1.xlsx] cycle sheet columns: ['Cycle Index', 'Chg. Cap.(Ah)', 'DChg. Cap.(Ah)', 'Chg.-DChg. Eff(%)', 'Chg. Energy(Wh)', 'DChg. Energy(Wh)', 'Chg. Time', 'DChg. Time']; rows: 187
+  first 5 rows: [['1', '0.00865', '0.01151', '133.04'], ['2', '0.00378', '0.00386', '101.99'], ['3', '0.00368', '0.00373', '101.36'], ['4', '0.00363', '0.00367', '101.12'], ['5', '0.0036', '0.00364', '100.95']]
+  removed (empty, zero or unreliable end of test): ['187']
+[VZ1_025_021_VSCHT_D_0016_v1.txt] columns: ['Cycle:PPy/SiNC100', 'Specific Capacity-Chg(mAh/g)', 'Specific Capacity-Dchg(mAh/g)']; rows: 500
+  first 5 rows: ['1\t2975,4878\t4731,6918', '2\t2869,7721\t3224,3681', '3\t2790,1877\t2957,389', '4\t2701,7124\t2807,1343', '5\t2625,5112\t2705,4746']
+[VZ1_025_021_VSCHT_D_0017_v1.txt] columns: ['Cycle:PPy/SiNC20', 'Specific Capacity-Chg(mAh/g)', 'Specific Capacity-Dchg(mAh/g)']; rows: 500
+  first 5 rows: ['1\t1272,856\t2977,8932', '2\t1281,6867\t1453,4728', '3\t1306,6371\t1401,2604', '4\t1318,1809\t1381,8379', '5\t1318,0813\t1366,9228']
+[VZ1_025_021_VSCHT_D_0018_v1.txt] columns: ['Cycle:PPy/SiNC55', 'Specific Capacity-Chg(mAh/g)', 'Specific Capacity-Dchg(mAh/g)']; rows: 500
+  first 5 rows: ['1\t1047,6964\t3012,243', '2\t1152,2109\t1392,7725', '3\t1251,3432\t1399,6596', '4\t1307,824\t1406,6127', '5\t1327,188\t1398,9168']
+[VZ1_025_021_VSCHT_D_0019_v1.txt] columns: ['Cycle:PPy/SiNC6', 'Chg. Spec. Cap.(mAh/g)', 'DChg. Spec. Cap.(mAh/g)']; rows: 500
+  first 5 rows: ['1\t1013,83\t3291,28', '2\t984,95\t1178,34', '3\t979,18\t1090,22', '4\t961,88\t1029,75', '5\t952,13\t997,7']
+STEP 3: cleaned data
+  PAN composite cell 1: cycles 1 to 197 (197 points), first 10.58, last 2.21, retained 20.9 percent
+  PFA composite cell 1: cycles 1 to 186 (186 points), first 8.65, last 2.75, retained 31.8 percent
+  PPy/SiNC100: cycles 1 to 500 (500 points), first 2975, last 76.91, retained 2.6 percent
+  PPy/SiNC20: cycles 1 to 500 (500 points), first 1273, last 331.2, retained 26.0 percent
+  PPy/SiNC55: cycles 1 to 500 (500 points), first 1048, last 277.9, retained 26.5 percent
+  PPy/SiNC6: cycles 1 to 500 (500 points), first 1014, last 434.2, retained 42.8 percent
+STEP 4: fits (first 80 percent to find the curve, last 20 percent to check)
+  PAN composite cell 1: straight line miss 0.3668, exponential miss 0.9757, better: straight line, predicted last 2.982, measured last 2.21
+  PFA composite cell 1: straight line miss 0.06613, exponential miss 0.4163, better: straight line, predicted last 2.963, measured last 2.75
+  PPy/SiNC100: straight line miss 640.3, exponential miss 46.87, better: exponential, predicted last 133.5, measured last 76.91
+  PPy/SiNC20: straight line miss 202, exponential miss 13.41, better: exponential, predicted last 361.3, measured last 331.2
+  PPy/SiNC55: straight line miss 276.5, exponential miss 26.12, better: exponential, predicted last 316.1, measured last 277.9
+  PPy/SiNC6: straight line miss 131.1, exponential miss 31.82, better: exponential, predicted last 397.1, measured last 434.2

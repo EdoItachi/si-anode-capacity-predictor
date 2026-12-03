@@ -1,0 +1,320 @@
+{
+ "raw data/": {
+  "method": 0,
+  "csize": 0,
+  "usize": 0,
+  "off": 0
+ },
+ "raw data/TGA/": {
+  "method": 0,
+  "csize": 0,
+  "usize": 0,
+  "off": 71
+ },
+ "raw data/TGA/PFA based composite measurement 3.txt": {
+  "method": 8,
+  "csize": 155011,
+  "usize": 890876,
+  "off": 146
+ },
+ "raw data/TGA/PFA based composite measurement 1.txt": {
+  "method": 8,
+  "csize": 154518,
+  "usize": 892668,
+  "off": 155285
+ },
+ "raw data/TGA/PFA based composite measurement 2.txt": {
+  "method": 8,
+  "csize": 155085,
+  "usize": 891380,
+  "off": 309931
+ },
+ "raw data/TGA/PAN based composite measurement 3.txt": {
+  "method": 8,
+  "csize": 157190,
+  "usize": 886568,
+  "off": 465144
+ },
+ "raw data/TGA/PAN based composite measurement 1.txt": {
+  "method": 8,
+  "csize": 159291,
+  "usize": 889872,
+  "off": 622462
+ },
+ "raw data/TGA/PAN based composite measurement 2.txt": {
+  "method": 8,
+  "csize": 158896,
+  "usize": 892504,
+  "off": 781881
+ },
+ "raw data/TGA/Silicon dispersion measurement 3.txt": {
+  "method": 8,
+  "csize": 227247,
+  "usize": 767361,
+  "off": 940905
+ },
+ "raw data/TGA/Silicon dispersion measurement 1.txt": {
+  "method": 8,
+  "csize": 227244,
+  "usize": 769552,
+  "off": 1168279
+ },
+ "raw data/TGA/Silicon dispersion measurement 2.txt": {
+  "method": 8,
+  "csize": 228088,
+  "usize": 768581,
+  "off": 1395650
+ },
+ "raw data/Cycle stability tests/": {
+  "method": 0,
+  "csize": 0,
+  "usize": 0,
+  "off": 1623865
+ },
+ "raw data/Cycle stability tests/PAN blank cell 5.xlsx": {
+  "method": 8,
+  "csize": 26136315,
+  "usize": 32443309,
+  "off": 1623958
+ },
+ "raw data/Cycle stability tests/PAN composite cell 1.xlsx": {
+  "method": 8,
+  "csize": 25328922,
+  "usize": 32102663,
+  "off": 27760403
+ },
+ "raw data/Cycle stability tests/PAN composite cell 2.xlsx": {
+  "method": 8,
+  "csize": 25846992,
+  "usize": 32158031,
+  "off": 53089459
+ },
+ "raw data/Cycle stability tests/PAN composite cell 3.xlsx": {
+  "method": 8,
+  "csize": 25271766,
+  "usize": 32084451,
+  "off": 78936585
+ },
+ "raw data/Cycle stability tests/PAN composite cell 4.xlsx": {
+  "method": 8,
+  "csize": 25738684,
+  "usize": 32146850,
+  "off": 104208485
+ },
+ "raw data/Cycle stability tests/PAN composite cell 5.xlsx": {
+  "method": 8,
+  "csize": 25882777,
+  "usize": 31954154,
+  "off": 129947303
+ },
+ "raw data/Cycle stability tests/PFA composite cell 1.xlsx": {
+  "method": 8,
+  "csize": 24977526,
+  "usize": 32019914,
+  "off": 155830214
+ },
+ "raw data/Cycle stability tests/PFA composite cell 2.xlsx": {
+  "method": 8,
+  "csize": 25032463,
+  "usize": 31946498,
+  "off": 180807874
+ },
+ "raw data/Cycle stability tests/PFA composite cell 3.xlsx": {
+  "method": 8,
+  "csize": 25147143,
+  "usize": 31933366,
+  "off": 205840471
+ },
+ "raw data/Cycle stability tests/PFA composite cell 4.xlsx": {
+  "method": 8,
+  "csize": 24778345,
+  "usize": 31860553,
+  "off": 230987748
+ },
+ "raw data/Cycle stability tests/PFA composite cell 5.xlsx": {
+  "method": 8,
+  "csize": 25483386,
+  "usize": 32062362,
+  "off": 255766227
+ },
+ "raw data/Cycle stability tests/PFA blank cell 1.xlsx": {
+  "method": 8,
+  "csize": 28086912,
+  "usize": 33743288,
+  "off": 281249747
+ },
+ "raw data/Cycle stability tests/PFA blank cell 2.xlsx": {
+  "method": 8,
+  "csize": 20927493,
+  "usize": 31429314,
+  "off": 309336789
+ },
+ "raw data/Cycle stability tests/PFA blank cell 3.xlsx": {
+  "method": 8,
+  "csize": 24392619,
+  "usize": 32053612,
+  "off": 330264412
+ },
+ "raw data/Cycle stability tests/PFA blank cell 4.xlsx": {
+  "method": 8,
+  "csize": 21801747,
+  "usize": 31639147,
+  "off": 354657161
+ },
+ "raw data/Cycle stability tests/PFA blank cell 5.xlsx": {
+  "method": 8,
+  "csize": 24765134,
+  "usize": 32225321,
+  "off": 376459038
+ },
+ "raw data/Cycle stability tests/PAN blank cell 1.xlsx": {
+  "method": 8,
+  "csize": 21842401,
+  "usize": 31286878,
+  "off": 401224302
+ },
+ "raw data/Cycle stability tests/PAN blank cell 2.xlsx": {
+  "method": 8,
+  "csize": 21708580,
+  "usize": 31620618,
+  "off": 423066833
+ },
+ "raw data/Cycle stability tests/PAN blank cell 3.xlsx": {
+  "method": 8,
+  "csize": 20920198,
+  "usize": 31099308,
+  "off": 444775543
+ },
+ "raw data/Cycle stability tests/PAN blank cell 4.xlsx": {
+  "method": 8,
+  "csize": 20659586,
+  "usize": 31241232,
+  "off": 465695871
+ },
+ "raw data/Raman/": {
+  "method": 0,
+  "csize": 0,
+  "usize": 0,
+  "off": 486355587
+ },
+ "raw data/Raman/PFA based composite.txt": {
+  "method": 8,
+  "csize": 29084,
+  "usize": 74931,
+  "off": 486355664
+ },
+ "raw data/Raman/PAN based composite.txt": {
+  "method": 8,
+  "csize": 27591,
+  "usize": 63461,
+  "off": 486384864
+ },
+ "raw data/CHNS/": {
+  "method": 0,
+  "csize": 0,
+  "usize": 0,
+  "off": 486412571
+ },
+ "raw data/CHNS/PFA based composite.XLS": {
+  "method": 8,
+  "csize": 8034,
+  "usize": 48640,
+  "off": 486412647
+ },
+ "raw data/CHNS/PAN based composite.XLS": {
+  "method": 8,
+  "csize": 8112,
+  "usize": 50688,
+  "off": 486420796
+ },
+ "raw data/SEM/": {
+  "method": 0,
+  "csize": 0,
+  "usize": 0,
+  "off": 486429023
+ },
+ "raw data/SEM/B(1)_pt2.png": {
+  "method": 8,
+  "csize": 9174,
+  "usize": 26367,
+  "off": 486429098
+ },
+ "raw data/SEM/B(1)_.png": {
+  "method": 8,
+  "csize": 219835,
+  "usize": 220733,
+  "off": 486438375
+ },
+ "raw data/SEM/B(1)_pt1.png": {
+  "method": 8,
+  "csize": 19979,
+  "usize": 38300,
+  "off": 486658310
+ },
+ "raw data/SEM/z2501856.tif": {
+  "method": 8,
+  "csize": 625369,
+  "usize": 890699,
+  "off": 486678392
+ },
+ "raw data/SEM/z2501855.tif": {
+  "method": 8,
+  "csize": 637305,
+  "usize": 890682,
+  "off": 487303864
+ },
+ "raw data/SEM/A(1)_pt4.png": {
+  "method": 8,
+  "csize": 10305,
+  "usize": 27221,
+  "off": 487941272
+ },
+ "raw data/SEM/A(1)_.png": {
+  "method": 8,
+  "csize": 231535,
+  "usize": 232335,
+  "off": 487951680
+ },
+ "raw data/SEM/A(1)_pt1.png": {
+  "method": 8,
+  "csize": 15957,
+  "usize": 32353,
+  "off": 488183315
+ },
+ "raw data/SEM/A(1)_pt2.png": {
+  "method": 8,
+  "csize": 21487,
+  "usize": 41426,
+  "off": 488199375
+ },
+ "raw data/SEM/A(1)_pt3.png": {
+  "method": 8,
+  "csize": 9567,
+  "usize": 26608,
+  "off": 488220965
+ },
+ "raw data/SEM/z2507010.tif": {
+  "method": 8,
+  "csize": 659347,
+  "usize": 890747,
+  "off": 488230635
+ },
+ "raw data/SEM/z2507011.tif": {
+  "method": 8,
+  "csize": 654622,
+  "usize": 890747,
+  "off": 488890085
+ },
+ "raw data/Supplier data Si NPs/": {
+  "method": 0,
+  "csize": 0,
+  "usize": 0,
+  "off": 489544810
+ },
+ "raw data/Supplier data Si NPs/supplier data silicon nanoparticles.xlsx": {
+  "method": 8,
+  "csize": 9168,
+  "usize": 12295,
+  "off": 489544902
+ }
+}

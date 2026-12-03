@@ -1,0 +1,7 @@
+Sample,Group,a,b,c,Kept at last cycle (%),Cycle at 80% of first,Cycle at 50% of first,Kept at last cycle from cycle 2 (%),Cycle at 80% of cycle 2,Cycle at 50% of cycle 2
+PAN composite cell 1,Si/C,36.89,1.687,3.719,20.9,2,2,47.3,44,192
+PFA composite cell 1,Si/C,66.65,2.544,3.41,31.8,2,2,72.8,168,not reached
+PPy/SiNC100,Plain Si,2641,0.01471,131.8,2.6,10,47,2.7,13,49
+PPy/SiNC20,Plain Si,962.1,0.006634,326.4,26.0,44,174,25.8,42,172
+PPy/SiNC55,Plain Si,1157,0.01288,314.2,26.5,59,129,24.1,50,112
+PPy/SiNC6,Plain Si,736.2,0.00375,284.2,42.8,110,313,44.1,112,339

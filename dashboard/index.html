@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silicon anode capacity explorer</title>
+<style>
+:root{
+  --bg:#F7F6F2; --card:#FFFFFF; --text:#1F2933; --muted:#5F6B76; --line:#E4E1D8;
+  --accent:#C2571A; --accent-soft:#F6E3D6; --train:#E3ECF7; --test:#ECECEC;
+  --shadow:0 2px 6px rgba(31,41,51,.06),0 8px 24px rgba(31,41,51,.06);
+  --chip:#F1EFE8; --warn:#FDF1DC; --warn-text:#7A4B00;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16191D; --card:#1F2429; --text:#ECEFF2; --muted:#A3ADB7; --line:#323941;
+    --accent:#E07B3C; --accent-soft:#3A2A1F; --train:#1F2E40; --test:#2A2D31;
+    --shadow:0 2px 6px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    --chip:#2A3036; --warn:#3A2F1A; --warn-text:#F3C77A;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1440px;margin:0 auto;padding:28px 28px 40px}
+header h1{margin:0;font-size:2rem;letter-spacing:-.01em}
+header p{margin:.25rem 0 0;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:22px 0 18px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 18px;border-radius:999px;
+  font-size:1rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px}
+.card h2{margin:0 0 12px;font-size:1.2rem}
+.grid{display:grid;grid-template-columns:minmax(320px,5fr) 8fr;gap:22px;align-items:start}
+.right{display:grid;gap:22px;min-width:0}
+/* question box */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:560px;position:sticky;top:16px}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px 12px}
+.q{align-self:flex-end;background:var(--accent);color:#fff;padding:10px 16px;border-radius:18px 18px 4px 18px;max-width:88%}
+.a{align-self:flex-start;background:var(--chip);padding:12px 16px;border-radius:18px 18px 18px 4px;max-width:94%}
+.a.miss{border:1px dashed var(--muted);background:transparent}
+.a .tag{display:inline-block;font-size:.78rem;color:var(--muted);margin-top:6px}
+.ask label{display:block;font-weight:600;margin:6px 0}
+.ask form{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;font-size:1rem;padding:12px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--text)}
+.btn{border:0;background:var(--accent);color:#fff;font-size:1rem;padding:12px 20px;border-radius:999px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.85rem;padding:7px 12px;
+  border-radius:999px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--accent)}
+/* live card */
+.flow{display:grid;grid-template-columns:1.45fr auto 1.6fr auto 1fr;gap:12px;align-items:stretch}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.box h3{margin:0 0 8px;font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+.arrow{align-self:center;font-size:1.8rem;color:var(--muted)}
+select{font-size:1rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.cyc{font-size:1.1rem;margin-top:8px}
+.cyc b{font-size:1.5rem}
+.eq{font-family:ui-monospace,Consolas,monospace;font-size:.9rem;overflow-wrap:anywhere}
+.eq .res{margin-top:6px;font-size:1rem;font-weight:700;color:var(--accent)}
+.big{font-size:2.8rem;font-weight:700;line-height:1.1;color:var(--accent)}
+.unit{color:var(--muted)}
+.warn{display:inline-block;margin-top:8px;background:var(--warn);color:var(--warn-text);font-size:.8rem;
+  padding:4px 10px;border-radius:999px}
+/* chart */
+.charthead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.95rem}
+.switch input{width:20px;height:20px;accent-color:var(--accent)}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;
+  background:var(--c);vertical-align:-1px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.tile .k{color:var(--muted);font-size:.85rem}
+.tile .v{font-size:2.2rem;font-weight:700;line-height:1.2}
+.tile .v small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.life{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}
+.life .v{font-size:2.2rem;font-weight:700;color:var(--accent)}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:1.1rem}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:.9rem}
+.limits{margin-top:22px}
+.limits ul{margin:0;padding-left:1.2rem}
+.limits li{margin:6px 0}
+.hidden{display:none}
+@media (max-width:1100px){
+  .grid{grid-template-columns:1fr}
+  .chat{position:static;height:auto;min-height:0}
+  .log{max-height:420px}
+}
+@media (max-width:760px){
+  html{font-size:17px}
+  .wrap{padding:16px}
+  header h1{font-size:1.5rem}
+  .flow{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);justify-self:center}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .big{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Silicon anode capacity explorer</h1>
+  <p>Fitted curves from measured data: Zenodo record 10356037, Huo et al., Nature Materials, CC BY 4.0</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">Explore</button>
+  <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">Check against the paper</button>
+</div>
+
+<main id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="grid">
+  <section class="card chat" aria-label="Question box">
+    <h2>Question box</h2>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="ask">
+      <label for="qin">Ask a question</label>
+      <form id="qform" autocomplete="off">
+        <input id="qin" type="text" placeholder="For example: capacity of Fig4b at cycle 50">
+        <button class="btn" type="submit">Ask</button>
+      </form>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <div class="right">
+    <section class="card" aria-label="Live calculation">
+      <div class="flow">
+        <div class="box">
+          <h3>INPUT</h3>
+          <label for="cell" class="muted">Cell</label>
+          <select id="cell"></select>
+          <div class="cyc"><label for="cycle">Cycle</label> <b id="cycv">50</b></div>
+          <input id="cycle" type="range" min="1" max="150" value="50">
+        </div>
+        <div class="arrow" aria-hidden="true">&rarr;</div>
+        <div class="box">
+          <h3>EQUATION</h3>
+          <div class="eq" id="eq1"></div>
+          <div class="eq" id="eq2"></div>
+          <div class="eq res" id="eq3"></div>
+        </div>
+        <div class="arrow" aria-hidden="true">&rarr;</div>
+        <div class="box">
+          <h3>OUTPUT</h3>
+          <div class="muted">Predicted capacity</div>
+          <div><span class="big" id="out">0</span> <span class="unit">mAh/g</span></div>
+          <div id="warn" class="warn hidden">Beyond measured cycles, treat as a rough guess</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Chart">
+      <div class="charthead">
+        <h2 id="charttitle">Measured points and fitted curve</h2>
+        <label class="switch"><input type="checkbox" id="all"> Show all four cells</label>
+      </div>
+      <div id="chart"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="tiles" aria-label="Numbers for the chosen cell and cycle">
+      <div class="tile"><div class="k">Predicted (mAh/g)</div><div class="v" id="tp"></div></div>
+      <div class="tile"><div class="k">Measured (mAh/g)</div><div class="v" id="tm"></div></div>
+      <div class="tile"><div class="k">Difference (mAh/g)</div><div class="v" id="td"></div></div>
+      <div class="tile"><div class="k">Retention (curve, % of cycle 1)</div><div class="v" id="tr"></div></div>
+    </section>
+
+    <section class="card" aria-label="Cycle life">
+      <h2>Cycle life of <span id="lifecell"></span> <span class="muted" style="font-weight:400">(measured in the file)</span></h2>
+      <div class="life">
+        <div><div class="muted">Falls to 80 percent at</div><div class="v" id="l80"></div></div>
+        <div><div class="muted">Falls to 50 percent at</div><div class="v" id="l50"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<section id="p2" role="tabpanel" aria-labelledby="t2" class="card hidden">
+  <h2>Capacity kept after 100 cycles</h2>
+  <table>
+    <thead><tr><th>Cell</th><th>Measured in the file</th><th>The paper's claims</th><th>Difference</th></tr></thead>
+    <tbody id="ptable"></tbody>
+  </table>
+  <p class="muted">Measured values are cycle 100 divided by cycle 1, from the files. The paper's claims are as printed in Huo et al.</p>
+</section>
+
+<section class="card limits" aria-label="Limits">
+  <h2>Limits</h2>
+  <ul id="limits"></ul>
+</section>
+</div>
+
+<script>
+const D = {"order": ["Fig4a", "Fig4b", "Fig5a", "Fig5b"], "cells": {"Fig4a": {"name": "Fig4a", "label": "Si composite, half cell", "color": "#3B6EA8", "better": "exponential", "a": 1488.1511635057543, "b": 0.03459162340547729, "c": 457.51152780004827, "m": -15.133681736449871, "k": 1568.2963972438274, "meas": {"1": 2074.873, "2": 1836.5128, "3": 1806.6416, "4": 1743.1545, "5": 1689.3186, "6": 1640.9472, "7": 1596.837, "8": 1554.2686, "9": 1515.4382, "10": 1481.1685, "11": 1445.3003, "12": 1414.8942, "13": 1384.2761, "14": 1355.4187, "15": 1326.5688, "16": 1299.3595, "17": 1272.3325, "18": 1250.1623, "19": 1223.3864, "20": 1202.0596, "21": 1173.8135, "22": 1151.7813, "23": 1131.087, "24": 1108.7615, "25": 1084.6454, "26": 1063.16, "27": 1043.0912, "28": 1023.4848, "29": 1005.8459, "30": 988.2098, "31": 971.0333, "32": 956.9575, "33": 940.1373, "34": 924.6594, "35": 908.6138, "36": 893.9576, "37": 878.4528, "38": 865.7171, "39": 852.1643, "40": 842.9564, "41": 831.028, "42": 821.2573, "43": 810.4172, "44": 801.4903, "45": 788.0835, "46": 782.2527, "47": 770.1107, "48": 760.0231, "49": 748.2527, "50": 735.7241, "51": 724.7939, "52": 719.8207, "53": 710.7657, "54": 697.8162, "55": 684.5833, "56": 674.6128, "57": 667.1135, "58": 659.3426, "59": 650.1386, "60": 643.5095, "61": 639.1682, "62": 633.0986, "63": 626.7893, "64": 619.4532, "65": 611.1299, "66": 603.0819, "67": 596.6974, "68": 591.8881, "69": 587.2013, "70": 583.592, "71": 578.3102, "72": 572.5496, "73": 568.6348, "74": 562.5354, "75": 555.8591, "76": 550.7535, "77": 544.4901, "78": 540.1307, "79": 537.2026, "80": 535.104, "81": 532.7966, "82": 529.1304, "83": 525.0194, "84": 521.4728, "85": 518.5814, "86": 513.9035, "87": 511.1916, "88": 506.1688, "89": 501.7048, "90": 497.4947, "91": 492.6064, "92": 488.4492, "93": 484.9132, "94": 480.2986, "95": 475.7314, "96": 470.7732, "97": 466.0211, "98": 461.3425, "99": 457.1508, "100": 453.3001, "101": 449.0291}, "first": 2074.873, "lastCycle": 101, "train": [1, 81], "test": [82, 101], "miss": 31.367004823854995, "ret100": 21.847125040368734, "paper": 21.9, "life80": 6, "life50": 28}, "Fig4b": {"name": "Fig4b", "label": "SE free Si, half cell", "color": "#C8743C", "better": "exponential", "a": 2112.7097197176595, "b": 0.02569959950405282, "c": 803.6254093142302, "m": -21.10590844263777, "k": 2545.9319099753093, "meas": {"1": 2977.2945, "2": 2868.9122, "3": 2781.6883, "4": 2728.1893, "5": 2672.5953, "6": 2619.5883, "7": 2561.9525, "8": 2508.4975, "9": 2457.6128, "10": 2410.5321, "11": 2363.6257, "12": 2320.8781, "13": 2277.3831, "14": 2237.2171, "15": 2202.4494, "16": 2168.8004, "17": 2134.7179, "18": 2101.296, "19": 2068.0522, "20": 2038.0834, "21": 2010.2211, "22": 1981.1027, "23": 1951.695, "24": 1926.1555, "25": 1901.4262, "26": 1877.7697, "27": 1853.5524, "28": 1829.4256, "29": 1805.2424, "30": 1783.6849, "31": 1759.526, "32": 1736.5793, "33": 1716.0744, "34": 1694.2512, "35": 1675.2115, "36": 1655.1095, "37": 1636.3209, "38": 1618.2983, "39": 1600.5677, "40": 1580.3394, "41": 1560.8624, "42": 1543.6288, "43": 1527.9459, "44": 1510.6053, "45": 1494.7087, "46": 1475.5353, "47": 1457.6067, "48": 1441.4937, "49": 1426.262, "50": 1410.6929, "51": 1396.4536, "52": 1381.8048, "53": 1367.0605, "54": 1353.0536, "55": 1337.4213, "56": 1324.3184, "57": 1310.2955, "58": 1297.3324, "59": 1282.5076, "60": 1269.5982, "61": 1256.9767, "62": 1244.418, "63": 1230.9328, "64": 1217.3823, "65": 1204.8603, "66": 1193.1729, "67": 1181.6739, "68": 1167.5325, "69": 1155.4563, "70": 1143.6541, "71": 1133.0835, "72": 1122.5845, "73": 1109.6377, "74": 1099.0436, "75": 1088.3208, "76": 1077.3033, "77": 1068.624, "78": 1058.5076, "79": 1047.4541, "80": 1037.6632, "81": 1028.3736, "82": 1019.4289, "83": 1010.4001, "84": 1001.5401, "85": 992.8025, "86": 984.627, "87": 976.7154, "88": 968.4665, "89": 960.8427, "90": 953.0101, "91": 945.9135, "92": 939.077, "93": 931.4101, "94": 924.0971, "95": 917.8531, "96": 911.1562, "97": 904.8267, "98": 898.577, "99": 892.9223, "100": 886.4418, "101": 880.9534}, "first": 2977.2945, "lastCycle": 101, "train": [1, 81], "test": [82, 101], "miss": 61.971298196267114, "ret100": 29.77339833422527, "paper": 29.3, "life80": 11, "life50": 46}, "Fig5a": {"name": "Fig5a", "label": "SE free Si, full cell", "color": "#4E9A6A", "better": "exponential", "a": 94.61937306296535, "b": 0.02038379726530798, "c": 93.85485031843024, "m": -0.8938293344625114, "k": 176.34483752777777, "meas": {"1": 185.6243, "2": 180.6614, "3": 180.0675, "4": 179.304, "5": 178.4217, "6": 177.4333, "7": 176.305, "8": 175.1639, "9": 173.9762, "10": 172.6655, "11": 171.2572, "12": 169.781, "13": 168.2624, "14": 166.7354, "15": 165.1743, "16": 163.6558, "17": 162.1499, "18": 160.6737, "19": 159.1976, "20": 157.7681, "21": 156.3258, "22": 154.9048, "23": 153.5177, "24": 152.1561, "25": 150.8029, "26": 149.5007, "27": 148.2536, "28": 147.0192, "29": 145.8187, "30": 144.6268, "31": 143.5366, "32": 142.4507, "33": 141.4157, "34": 140.4443, "35": 139.4517, "36": 138.5397, "37": 137.5938, "38": 136.6902, "39": 135.8122, "40": 134.985, "41": 134.1663, "42": 133.3816, "43": 132.6308, "44": 131.8757, "45": 131.1292, "46": 130.3911, "47": 129.6615, "48": 128.9743, "49": 128.2786, "50": 127.5575, "51": 126.8746, "52": 126.2256, "53": 125.5851, "54": 124.9445, "55": 124.3549, "56": 123.7653, "57": 123.1927, "58": 122.6497, "59": 122.094, "60": 121.5638, "61": 121.042, "62": 120.55, "63": 120.0409, "64": 119.5616, "65": 119.1205, "66": 118.6793, "67": 118.2, "68": 117.7588, "69": 117.3389, "70": 116.9062, "71": 116.482, "72": 116.0536, "73": 115.6421, "74": 115.2222, "75": 114.815, "76": 114.4162, "77": 114.0133, "78": 113.6315, "79": 113.2455, "80": 112.8807, "81": 112.5032, "82": 112.1511, "83": 111.7905, "84": 111.4427, "85": 111.1076, "86": 110.7895, "87": 110.4671, "88": 110.1489, "89": 109.8647, "90": 109.589, "91": 109.3133, "92": 109.0333, "93": 108.7661, "94": 108.5116, "95": 108.2655, "96": 108.011, "97": 107.7608, "98": 107.5062, "99": 107.2645, "100": 107.0184, "101": 106.7894}, "first": 185.6243, "lastCycle": 101, "train": [1, 81], "test": [82, 101], "miss": 0.6688116571138416, "ret100": 57.65323353320833, "paper": 58.1, "life80": 27, "life50": null}, "Fig5b": {"name": "Fig5b", "label": "SE free Si, full cell, capped", "color": "#8A6BB0", "better": "exponential", "a": 2072.1602872149874, "b": 0.015581070139876153, "c": 234.21323152576298, "m": -17.851086218120017, "k": 2132.4178894588617, "meas": {"1": 2175.0031, "2": 2218.5658, "3": 2220.7006, "4": 2183.1088, "5": 2157.6419, "6": 2132.1476, "7": 2101.0552, "8": 2070.1276, "9": 2040.1972, "10": 2013.1906, "11": 1990.3836, "12": 1968.4169, "13": 1947.012, "14": 1920.3899, "15": 1898.4208, "16": 1872.3303, "17": 1852.2411, "18": 1827.9664, "19": 1804.0145, "20": 1779.0412, "21": 1755.9404, "22": 1729.8899, "23": 1700.0951, "24": 1671.1501, "25": 1644.0793, "26": 1614.4357, "27": 1590.9358, "28": 1565.8976, "29": 1542.0335, "30": 1513.4634, "31": 1481.803, "32": 1454.8314, "33": 1430.5172, "34": 1411.4726, "35": 1395.8705, "36": 1374.7974, "37": 1357.1387, "38": 1340.1259, "39": 1326.613, "40": 1309.4377, "41": 1295.5217, "42": 1285.9892, "43": 1274.3015, "44": 1269.7956, "45": 1265.8118, "46": 1268.0884, "47": 1257.2099, "48": 1243.1029, "49": 1226.584, "50": 1214.3209, "51": 1203.9646, "52": 1192.4136, "53": 1178.6329, "54": 1171.2127, "55": 1156.9359, "56": 1135.9245, "57": 1117.9915, "58": 1092.2241, "59": 1065.3925, "60": 1044.7782, "61": 1021.9852, "62": 1005.5265, "63": 990.6283, "64": 977.7892, "65": 968.7315, "66": 959.9285, "67": 949.4603, "68": 941.4594, "69": 930.5284, "70": 918.7437, "71": 908.4778, "72": 896.8749, "73": 883.5049, "74": 872.135, "75": 865.2805, "76": 866.6563, "77": 868.3225, "78": 864.9904, "79": 862.6699, "80": 859.5389, "81": 858.1435, "82": 859.7971, "83": 861.3738, "84": 857.6186, "85": 853.06, "86": 846.966, "87": 839.6508, "88": 833.8889, "89": 825.6168, "90": 819.2913, "91": 813.3238, "92": 807.3243, "93": 801.9275, "94": 797.3362, "95": 792.5277, "96": 787.3588, "97": 784.3732, "98": 779.3371, "99": 775.6567, "100": 770.4677}, "first": 2175.0031, "lastCycle": 100, "train": [1, 80], "test": [81, 100], "miss": 76.1345340829462, "ret100": 35.423751216021266, "paper": 35.4, "life80": 22, "life50": 59}}, "source": "Zenodo record 10356037, Huo et al., Nature Materials, CC BY 4.0"};
+/* Question box and fitted curve logic. Uses only the numbers in D. */
+var FALLBACK = "I can answer questions about capacity, cycle life, the equation and the paper values for the four cells. Try one of the examples.";
+
+function predict(c, x) {
+  return c.better === "exponential" ? c.a * Math.exp(-c.b * x) + c.c : c.m * x + c.k;
+}
+function measured(c, x) {
+  var v = c.meas[String(x)];
+  return v === undefined ? null : v;
+}
+function r0(v) { return Math.round(v).toLocaleString("en-US"); }
+function equationText(c) {
+  if (c.better === "exponential") {
+    return "Capacity = " + c.a.toFixed(1) + " × e^(−" + c.b.toFixed(4) + " × cycle) + " + c.c.toFixed(1);
+  }
+  return "Capacity = " + c.m.toFixed(2) + " × cycle + " + c.k.toFixed(1);
+}
+
+function findCells(t) {
+  var out = [];
+  var re = /(?:\bfig(?:ure)?\s*|\b)([45])\s*([ab])\b/g, m;
+  while ((m = re.exec(t)) !== null) {
+    var k = "Fig" + m[1] + m[2];
+    if (D.cells[k] && out.indexOf(k) < 0) out.push(k);
+  }
+  if (out.length) return { cells: out };
+  if (/composite/.test(t)) return { cells: ["Fig4a"] };
+  if (/limited|capped/.test(t)) return { cells: ["Fig5b"] };
+  if (/full\s*cell/.test(t)) return { cells: ["Fig5a"] };
+  if (/half\s*cell/.test(t)) {
+    if (/(se|electrolyte)\s*-?\s*free/.test(t)) return { cells: ["Fig4b"] };
+    return { cells: [], ambiguous: "Fig4a and Fig4b are both half cells. Please name one, for example Fig4b." };
+  }
+  return { cells: [] };
+}
+
+function findNumbers(t) {
+  var s = t.replace(/(?:\bfig(?:ure)?\s*|\b)[45]\s*[ab]\b/g, " ");
+  var pct = [];
+  s = s.replace(/(\d+(?:\.\d+)?)\s*(?:%|percent|per cent)/g, function (_, n) { pct.push(parseFloat(n)); return " "; });
+  var cyc = (s.match(/\d+/g) || []).map(Number).filter(function (n) { return n >= 1; });
+  return { pct: pct, cycles: cyc };
+}
+
+function has(t, words) {
+  return words.some(function (w) { return new RegExp("\\b" + w).test(t); });
+}
+
+function capSentence(k, x) {
+  var c = D.cells[k], p = predict(c, x), m = measured(c, x);
+  var s = k + " at cycle " + x + ": the fitted curve predicts " + r0(p) + " mAh/g.";
+  if (m !== null) s += " The file has " + r0(m) + " mAh/g measured.";
+  else s += " This cycle is not in the file" + (x > c.lastCycle ? ", so treat the prediction as a rough guess." : ".");
+  return s;
+}
+
+function lifeSentence(k, pct) {
+  var c = D.cells[k], v = pct === 80 ? c.life80 : c.life50;
+  if (v === null) return k + " does not fall to " + pct + " percent in the measured " + c.lastCycle + " cycles (measured in the file).";
+  return k + " falls to " + pct + " percent of its first cycle capacity at cycle " + v + " (measured in the file).";
+}
+
+/* Returns {text, cell, cycles, all} or the fallback. Never guesses. */
+function answer(q) {
+  var t = (q || "").toLowerCase();
+  var found = findCells(t), cells = found.cells, n = findNumbers(t);
+  var cyc = n.cycles.filter(function (x) { return x <= 1000; });
+  var none = { text: FALLBACK, cell: null, cycles: [], all: false, understood: false };
+  var needCell = function () {
+    return { text: found.ambiguous || "Please name a cell: Fig4a, Fig4b, Fig5a or Fig5b.", cell: null, cycles: [], all: false, understood: false };
+  };
+
+  if (has(t, ["paper", "report", "claim", "publish"])) {
+    var list = cells.length ? cells : D.order;
+    var parts = list.map(function (k) {
+      return k + " " + D.cells[k].paper.toFixed(1) + "% (ours " + D.cells[k].ret100.toFixed(1) + "%)";
+    });
+    return { text: "The paper's claims for capacity kept after 100 cycles: " + parts.join(", ") +
+      ". Our numbers are measured in the files.", cell: cells[0] || null, cycles: [100], all: !cells.length, understood: true };
+  }
+
+  if (has(t, ["equation", "formula"])) {
+    if (!cells.length) return needCell();
+    var c = D.cells[cells[0]];
+    return { text: "The best fit for " + cells[0] + " is " + equationText(c) +
+      ", found from cycles " + c.train[0] + " to " + c.train[1] + ".", cell: cells[0], cycles: [], all: false, understood: true };
+  }
+
+  var lifeQ = n.pct.some(function (p) { return p === 80 || p === 50; }) || has(t, ["cycle life", "life"]);
+  if (lifeQ) {
+    var pcts = n.pct.filter(function (p) { return p === 80 || p === 50; });
+    if (!pcts.length) pcts = [80, 50];
+    if (n.pct.some(function (p) { return p !== 80 && p !== 50; }) && !n.pct.some(function (p) { return p === 80 || p === 50; })) {
+      return { text: "I only have cycle life at 80 and 50 percent of the first cycle.", cell: null, cycles: [], all: false, understood: false };
+    }
+    var lc = cells.length ? cells : D.order;
+    var lines = [];
+    lc.forEach(function (k) { pcts.forEach(function (p) { lines.push(lifeSentence(k, p)); }); });
+    var hc = [];
+    lc.forEach(function (k) { pcts.forEach(function (p) { var v = p === 80 ? D.cells[k].life80 : D.cells[k].life50; if (v) hc.push(v); }); });
+    return { text: lines.join(" "), cell: lc.length === 1 ? lc[0] : null, cycles: lc.length === 1 ? hc : [], all: lc.length > 1, understood: true };
+  }
+
+  if (has(t, ["lose", "lost", "loss", "drop", "fall", "between", "change"]) && cyc.length >= 2) {
+    if (!cells.length) return needCell();
+    var k = cells[0], c2 = D.cells[k], x1 = Math.min(cyc[0], cyc[1]), x2 = Math.max(cyc[0], cyc[1]);
+    var m1 = measured(c2, x1), m2 = measured(c2, x2), src, v1, v2;
+    if (m1 !== null && m2 !== null) { v1 = m1; v2 = m2; src = "measured in the file"; }
+    else { v1 = predict(c2, x1); v2 = predict(c2, x2); src = "predicted by the fitted curve"; }
+    return { text: k + " goes from " + r0(v1) + " to " + r0(v2) + " mAh/g between cycle " + x1 + " and " + x2 +
+      ", a loss of " + r0(v1 - v2) + " mAh/g (" + src + ").", cell: k, cycles: [x1, x2], all: false, understood: true };
+  }
+
+  if (has(t, ["compare", "all"]) && cyc.length) {
+    var x = cyc[0];
+    var ps = D.order.map(function (k) {
+      var m = measured(D.cells[k], x);
+      return k + " " + r0(predict(D.cells[k], x)) + (m !== null ? " (measured " + r0(m) + ")" : " (not in file)");
+    });
+    return { text: "At cycle " + x + " the fitted curves predict, in mAh/g: " + ps.join(", ") + ".",
+      cell: null, cycles: [x], all: true, understood: true };
+  }
+
+  if (has(t, ["retention", "retain", "kept", "keep"])) {
+    if (!cells.length) return needCell();
+    var k3 = cells[0], c3 = D.cells[k3], x3 = cyc.length ? cyc[0] : 100, m3 = measured(c3, x3);
+    if (m3 !== null) {
+      return { text: k3 + " keeps " + (100 * m3 / c3.first).toFixed(1) + " percent of its first cycle capacity at cycle " + x3 +
+        " (measured in the file).", cell: k3, cycles: [x3], all: false, understood: true };
+    }
+    return { text: k3 + " keeps about " + (100 * predict(c3, x3) / c3.first).toFixed(1) + " percent at cycle " + x3 +
+      " (predicted by the fitted curve, beyond the measured cycles, so a rough guess).", cell: k3, cycles: [x3], all: false, understood: true };
+  }
+
+  if ((has(t, ["capacity", "predict", "value", "cycle", "what"])) && cyc.length) {
+    if (!cells.length) return needCell();
+    return { text: capSentence(cells[0], cyc[0]), cell: cells[0], cycles: [cyc[0]], all: false, understood: true };
+  }
+
+  if (cells.length && !cyc.length && has(t, ["capacity", "predict"])) {
+    return { text: "Please give a cycle number, for example: capacity of " + cells[0] + " at cycle 50.", cell: cells[0], cycles: [], all: false, understood: false };
+  }
+  return none;
+}
+
+if (typeof module !== "undefined") module.exports = { answer: answer, predict: predict, FALLBACK: FALLBACK };
+
+
+var $ = function (id) { return document.getElementById(id); };
+var S = { cell: "Fig4b", cycle: 50, all: false, marks: [] };
+var EXAMPLES = [
+  "What is the capacity of Fig4b at cycle 50?",
+  "At which cycle does Fig4a fall to 80 percent?",
+  "Compare all cells at cycle 100",
+  "How much capacity does Fig5b lose between cycle 20 and 40?",
+  "What is the equation for Fig4a?",
+  "What did the paper report?"
+];
+
+function svgEl(tag, attrs, text) {
+  var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function drawChart() {
+  var narrow = $("chart").clientWidth < 600;
+  var W = narrow ? 400 : 900, H = narrow ? 360 : 430, L = 64, R = 16, T = 34, B = 58;
+  var c = D.cells[S.cell];
+  var shown = S.all ? D.order : [S.cell];
+  var ymax = 0;
+  shown.forEach(function (k) {
+    var cc = D.cells[k];
+    Object.keys(cc.meas).forEach(function (x) { ymax = Math.max(ymax, cc.meas[x]); });
+  });
+  var raw = Math.max(ymax * 1.1, 50) / 5, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
+  var step = [1, 2, 2.5, 5, 10].map(function (f) { return f * p10; }).filter(function (v) { return v >= raw * 0.75; })[0];
+  var nt = Math.ceil(Math.max(ymax * 1.08, 50) / step);
+  ymax = step * nt;
+  var X = function (x) { return L + (x - 0) / 150 * (W - L - R); };
+  var Y = function (y) { return T + (1 - y / ymax) * (H - T - B); };
+  var s = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Capacity against cycle number" });
+  var txt = css("--text"), mut = css("--muted"), line = css("--line");
+  s.appendChild(svgEl("rect", { x: X(c.train[0] - 0.5), y: T, width: X(c.train[1] + 0.5) - X(c.train[0] - 0.5), height: H - T - B, fill: css("--train") }));
+  s.appendChild(svgEl("rect", { x: X(c.test[0] - 0.5), y: T, width: X(c.test[1] + 0.5) - X(c.test[0] - 0.5), height: H - T - B, fill: css("--test") }));
+  s.appendChild(svgEl("text", { x: narrow ? X(c.train[0]) + 4 : (X(c.train[0]) + X(c.train[1])) / 2, y: T + 22, "text-anchor": narrow ? "start" : "middle", fill: mut, "font-size": narrow ? 15 : 17 }, "Used to find the curve"));
+  s.appendChild(svgEl("text", { x: (X(c.test[0]) + X(c.test[1])) / 2, y: T + (narrow ? 48 : 22), "text-anchor": "middle", fill: mut, "font-size": 15 }, "Hidden, used"));
+  s.appendChild(svgEl("text", { x: (X(c.test[0]) + X(c.test[1])) / 2, y: T + (narrow ? 66 : 40), "text-anchor": "middle", fill: mut, "font-size": 15 }, "to check it"));
+  for (var i = 0; i <= nt; i++) {
+    var yv = step * i;
+    s.appendChild(svgEl("line", { x1: L, x2: W - R, y1: Y(yv), y2: Y(yv), stroke: line, "stroke-width": 1 }));
+    s.appendChild(svgEl("text", { x: L - 10, y: Y(yv) + 5, "text-anchor": "end", fill: mut, "font-size": 15 }, Math.round(yv)));
+  }
+  (narrow ? [0, 50, 100, 150] : [0, 25, 50, 75, 100, 125, 150]).forEach(function (xv) {
+    s.appendChild(svgEl("text", { x: X(xv), y: H - B + 24, "text-anchor": "middle", fill: mut, "font-size": 15 }, xv));
+  });
+  s.appendChild(svgEl("text", { x: (L + W - R) / 2, y: H - 10, "text-anchor": "middle", fill: txt, "font-size": 17 }, "Cycle number"));
+  s.appendChild(svgEl("text", { x: 18, y: (T + H - B) / 2, "text-anchor": "middle", fill: txt, "font-size": 17,
+    transform: "rotate(-90 18 " + (T + H - B) / 2 + ")" }, "Capacity (mAh/g)"));
+  shown.forEach(function (k) {
+    var cc = D.cells[k], col = cc.color;
+    Object.keys(cc.meas).forEach(function (x) {
+      s.appendChild(svgEl("circle", { cx: X(+x), cy: Y(cc.meas[x]), r: 3.4, fill: col, opacity: k === S.cell ? 0.85 : 0.5 }));
+    });
+    var d = "";
+    for (var x = 1; x <= 150; x++) d += (x === 1 ? "M" : "L") + X(x).toFixed(1) + " " + Y(Math.max(0, predict(cc, x))).toFixed(1);
+    s.appendChild(svgEl("path", { d: d, fill: "none", stroke: col, "stroke-width": k === S.cell ? 3.5 : 2.2, opacity: k === S.cell ? 1 : 0.7 }));
+  });
+  var marks = S.marks.length ? S.marks : [S.cycle];
+  var mcells = S.all && S.marksAll ? D.order : [S.cell];
+  mcells.forEach(function (k) {
+    marks.forEach(function (m) {
+      var p = predict(D.cells[k], m);
+      s.appendChild(svgEl("line", { x1: X(m), x2: X(m), y1: T, y2: H - B, stroke: css("--accent"), "stroke-dasharray": "4 5", "stroke-width": 1.5 }));
+      s.appendChild(svgEl("circle", { cx: X(m), cy: Y(p), r: 9, fill: css("--card"), stroke: css("--accent"), "stroke-width": 4 }));
+    });
+  });
+  var host = $("chart");
+  host.innerHTML = "";
+  host.appendChild(s);
+  $("legend").innerHTML = shown.map(function (k) {
+    return '<span style="--c:' + D.cells[k].color + '">' + k + ": " + D.cells[k].label + "</span>";
+  }).join("") + '<span style="--c:' + css("--accent") + '">Chosen cycle</span>';
+  $("charttitle").textContent = S.all ? "All four cells, measured points and fitted curves" : S.cell + ": measured points and fitted curve";
+}
+
+function update() {
+  var c = D.cells[S.cell], x = S.cycle, p = predict(c, x), m = measured(c, x);
+  $("cell").value = S.cell;
+  $("cycle").value = Math.min(x, 150);
+  $("cycv").textContent = x;
+  $("all").checked = S.all;
+  if (c.better === "exponential") {
+    $("eq1").textContent = "Capacity = a × e^(−b × cycle) + c";
+    $("eq2").textContent = "= " + c.a.toFixed(1) + " × e^(−" + c.b.toFixed(4) + " × " + x + ") + " + c.c.toFixed(1);
+  } else {
+    $("eq1").textContent = "Capacity = m × cycle + k";
+    $("eq2").textContent = "= " + c.m.toFixed(2) + " × " + x + " + " + c.k.toFixed(1);
+  }
+  $("eq3").textContent = "= " + p.toFixed(1) + " mAh/g";
+  $("out").textContent = r0(p);
+  $("warn").classList.toggle("hidden", x <= c.lastCycle);
+  $("tp").textContent = r0(p);
+  $("tm").innerHTML = m === null ? '<small>not in file</small>' : r0(m);
+  $("td").innerHTML = m === null ? '<small>not in file</small>' : (p - m >= 0 ? "+" : "−") + r0(Math.abs(p - m));
+  $("tr").textContent = (100 * p / c.first).toFixed(1) + "%";
+  $("lifecell").textContent = S.cell;
+  $("l80").innerHTML = c.life80 === null ? '<small class="muted">not reached in ' + c.lastCycle + ' cycles</small>' : "cycle " + c.life80;
+  $("l50").innerHTML = c.life50 === null ? '<small class="muted">not reached in ' + c.lastCycle + ' cycles</small>' : "cycle " + c.life50;
+  drawChart();
+}
+
+function ask(q) {
+  q = q.trim();
+  if (!q) return;
+  var r = answer(q);
+  var log = $("log");
+  var qd = document.createElement("div"); qd.className = "q"; qd.textContent = q; log.appendChild(qd);
+  var ad = document.createElement("div"); ad.className = "a" + (r.understood ? "" : " miss"); ad.textContent = r.text;
+  log.appendChild(ad);
+  log.scrollTop = log.scrollHeight;
+  if (r.understood) {
+    if (r.cell) S.cell = r.cell;
+    S.all = !!r.all;
+    S.marksAll = !!r.all;
+    S.marks = r.cycles.slice();
+    if (r.cycles.length) S.cycle = r.cycles[r.cycles.length - 1];
+    update();
+  }
+}
+
+function init() {
+  D.order.forEach(function (k) {
+    var o = document.createElement("option"); o.value = k; o.textContent = k + ": " + D.cells[k].label; $("cell").appendChild(o);
+  });
+  EXAMPLES.forEach(function (q) {
+    var b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = q;
+    b.onclick = function () { $("qin").value = q; ask(q); };
+    $("chips").appendChild(b);
+  });
+  $("qform").onsubmit = function (e) { e.preventDefault(); ask($("qin").value); $("qin").value = ""; };
+  $("cell").onchange = function () { S.cell = this.value; S.marks = []; update(); };
+  $("cycle").oninput = function () { S.cycle = +this.value; S.marks = []; update(); };
+  $("all").onchange = function () { S.all = this.checked; S.marksAll = false; update(); };
+  [["t1", "p1"], ["t2", "p2"]].forEach(function (pair) {
+    $(pair[0]).onclick = function () {
+      ["t1", "t2"].forEach(function (t) { $(t).setAttribute("aria-selected", t === pair[0]); });
+      $("p1").classList.toggle("hidden", pair[1] !== "p1");
+      $("p2").classList.toggle("hidden", pair[1] !== "p2");
+    };
+  });
+  $("ptable").innerHTML = D.order.map(function (k) {
+    var c = D.cells[k], d = c.ret100 - c.paper;
+    return "<tr><td>" + k + " <span class='muted'>" + c.label + "</span></td><td>" + c.ret100.toFixed(1) + "%</td><td>" +
+      c.paper.toFixed(1) + "%</td><td>" + (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " points</td></tr>";
+  }).join("");
+  var miss = D.order.map(function (k) { return k + " " + D.cells[k].miss.toFixed(1); }).join(", ");
+  var f5 = D.cells.Fig5a;
+  $("limits").innerHTML = [
+    "These are solid state silicon cells, not my liquid electrolyte coin cells.",
+    "Only the cycle number and the cell type are inputs. Nothing about the material itself goes in.",
+    "The curve is more reliable inside the measured cycles than past them. Average miss on the hidden cycles, in mAh/g: " + miss + ".",
+    "Fig5a starts at " + r0(f5.first) + " mAh/g and its capacity basis is not stated, so do not compare it directly with the others.",
+    "Cell types are named from the file names, not from the paper."
+  ].map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  update();
+  ask(EXAMPLES[0]);
+}
+window.addEventListener("load", init);
+if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", update);
+window.addEventListener("resize", function () { drawChart(); });
+</script>
+</body>
+</html>
